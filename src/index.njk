@@ -1,36 +1,35 @@
-{% set css = params.css or params.class %}
-{% set tag = params.tag or "span" %}
-{% set text_css = (css or "") ~ " " ~ (params.class_modifier or "") %}
+{% set tag = params.tag or " " %} {# default is no-tag #}
+{% set rel = params.rel or "noopener noreferrer" %}
+{% set target = params.target if params.target is defined else "" %}
 {% set aria_label = 'aria_label="' ~ params.aria_label ~ '"' if params.aria_label is defined else "" %}
+
+
+
+{# html #}
+{% set pre_html = params.pre_html | safe if params.pre_html is defined else "" %}
+{% set post_html = params.post_html | safe if params.post_html is defined else "" %}
+
+{# overwrite standard #}
+{% set css = params.css or params.class %}
+{% set base_css = (css | safeParam ~ " " ~ params.class_modifier | safeParam) | trim %}
+{% set css_text = params.css_text  if params.css_text is defined else base_css %}
+{% set css_link = params.css_link if params.css_link is defined else base_css %}
+
+{% set text_opts = { text: params.text, tag: tag, css: css_text } %}
 
 {% if params.url %}
     <a 
-        rel="noopener noreferrer"
-        data-component-type="atom" 
-        data-component="link" 
+        rel="{{ rel }}"
+        data-component-type="molecule.link" 
         {{aria_label | safe }}
     
     {% if params.target is defined %}
         target="{{params.target}}"
     {% endif %} 
-    class="{{ css }} {{params.class_modifier}}" href="{{ params.url | url | safe}}"
+    class="{{ css_link }}" href="{{ params.url | url | safe}}"
     >
-    {% if params.pre_html %}
-        {{params.pre_html | safe}}
-    {% endif %}
-   {{ component("atom/text", { text: params.text, tag: tag, css: text_css }) }}
-
-    {% if params.post_html %}
-        {{params.post_html | safe}}
-    {% endif %}
+    {{ pre_html }}{{ component("atom/text", text_opts) }}{{ post_html }}
 </a>
 {% else %}
-    {% if params.pre_html %}
-        {{params.pre_html | safe}}
-    {% endif %}
-    {{ component("atom/text", { text: params.text, tag: tag, css: text_css }) }}
-
-    {% if params.post_html %}
-        {{params.post_html | safe}}
-    {% endif %}
+    {{ pre_html }}{{ component("atom/text", text_opts) }}{{ post_html }}
 {% endif %}

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.0
+
+### ✨ improvements
+
+- more granular css support
+
 ## 1.1.0
 
 ### ✨ improvements

@@ -15,7 +15,7 @@ npm install @robert.tools/molecule-link
 #### prerequisites
 
 - define css variables
-- filter: `safe` and `url`are default filter
+- filter: `safe` and `url` are default filter
 - dependant components: `@robert.tools/atom-text`
 
 #### Template
