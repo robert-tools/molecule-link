@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.1
+
+### ⚙️ chore
+
+- adapt component to basic structure
+
 ## 1.2.0
 
 ### ✨ improvements
